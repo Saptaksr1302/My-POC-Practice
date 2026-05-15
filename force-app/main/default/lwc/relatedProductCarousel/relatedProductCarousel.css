@@ -1,0 +1,135 @@
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: auto;
+    background-color: #f4f6f9; /* Added background color for carousel */
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+}
+
+/* .carousel-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #333;
+    text-align: center;
+} */
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .carousel-item img {
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+} */
+
+.card-content {
+    text-align: center;
+    padding: 1rem;
+    background-color: #ffffff; /* Added background color for card content */
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-item h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.carousel-item-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-weight: bold;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.carousel-controls {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 1000;
+}
+
+.carousel-button {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    fill: white;
+    font-size: 2rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.button-prev{
+    margin-left: 7px;
+}
+
+.button-next{
+    margin-right: 7px;
+}
+
+.carousel-button:hover {
+    background-color: rgba(255, 238, 238, 0.989);
+}
+
+/* .carousel-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 112, 210, 0.3);
+} */
+
+/* .button-prev svg{
+    fill: white;
+}
+
+.button-next svg{
+    fill: white;
+}
+
+.button-prev:hover{
+    background-color: rgba(1, 0, 0, 0.989);
+}
+
+.button-next:hover{
+    background-color: rgba(1, 0, 0, 0.989);
+} */
+
+.no-products-message{
+    text-align: center;
+    font-size: 1.2rem;
+    color: #e74c3c;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+}

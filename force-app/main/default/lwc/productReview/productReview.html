@@ -1,0 +1,88 @@
+<template>
+    <template if:true={showModal}>
+        <c-modal-dialog
+            title={modalTitle}
+            message={modalMessage}
+            onclose={handleModalClose}
+        ></c-modal-dialog>
+    </template>
+    <div class="review-container">
+        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Customer Reviews</h2>
+
+        <!-- Reviews List -->
+        <template if:true={reviews}>
+            <template for:each={reviews} for:item="review">
+                <div key={review.id} class="review-item">
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <!-- Render Star Ratings -->
+                        <!-- <div class="slds-m-right_small stars">
+                            <template for:each={review.stars} for:item="star">
+                                <lightning-icon
+                                    key={star}
+                                    alternative-text="Star"
+                                    size="small"
+                                >
+                                </lightning-icon>
+                            </template>
+                        </div> -->
+                        <div class="review-details">
+                            <p><strong>Comment:</strong> {review.comment}</p>
+                            <p><strong>Rating:</strong> {review.rating}</p>
+                            <p><strong>Submitted By:</strong> {review.createdBy}</p>
+                            <p><strong>Submitted On:</strong> {review.createdDate}</p>
+                            <!-- Display Image if Exists -->
+                             <p><strong>Image Uploaded:</strong></p>
+                            <template if:true={review.image}>
+                                <img src={review.image} alt="Review Image" class="review-image" />
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+        <template if:false={reviews}>
+            <p>No reviews available. Be the first to leave one!</p>
+        </template>
+
+        <!-- Review Submission Form -->
+        <h3 class="slds-text-heading_small slds-m-top_medium">Submit Your Review</h3>
+        <form onsubmit={handleSubmit} class="slds-form">
+            <!-- Star Rating Input -->
+            <label for="rating" class="slds-form-element__label">Rating:</label>
+            <div id="rating" class="slds-m-bottom_small stars-input">
+                <template for:each={starsData} for:item="star">
+                    <img
+                        key={star.value}
+                        src={star.imageUrl}
+                        alt="Star"
+                        data-value={star.value}
+                        onclick={handleStarClick}
+                    />
+                </template>
+            </div>
+            <p class="slds-text-body_small">Selected Rating: {selectedRating}</p>
+
+            <!-- Comment Input -->
+            <div class="slds-form-element slds-m-bottom_medium">
+                <label for="comment" class="slds-form-element__label">Comment:</label>
+                <textarea
+                    id="comment"
+                    class="slds-textarea"
+                    name="comment"
+                    placeholder="Write your review here"
+                    required
+                ></textarea>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="slds-form-element slds-m-bottom_medium">
+                <lightning-file-upload label="Upload Image (Optional)" accept={acceptedFormats} onuploadfinished={handleFileChange}></lightning-file-upload>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="slds-form-element">
+                <lightning-button variant="brand" label="Submit Review" onclick={handleSubmit}></lightning-button>
+            </div>
+        </form>
+    </div>
+</template>

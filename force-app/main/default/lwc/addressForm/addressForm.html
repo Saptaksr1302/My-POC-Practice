@@ -1,0 +1,112 @@
+<template>
+    <template if:true={showModal}>
+        <c-modal-dialog
+            title={modalTitle}
+            message={modalMessage}
+            onclose={handleModalClose}
+        ></c-modal-dialog>
+    </template>
+    <lightning-card title="Address Form" icon-name="utility:location">
+      <div class="slds-p-around_medium">
+          <div class="slds-grid slds-wrap slds-gutters">
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="Name" 
+                      name="name" 
+                      value={address.name} 
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                <lightning-combobox
+                    label="Address Type"
+                    placeholder="Select Address Type"
+                    options={addressTypeOptions}
+                    value={address.addressType}
+                    onchange={handleAddressTypeChange}
+                    required="true"
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="Street"
+                      name="street"
+                      value={address.street}
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="City"
+                      name="city"
+                      value={address.city}
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="State"
+                      name="state"
+                      value={address.state}
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="Postal Code"
+                      name="postalCode"
+                      value={address.postalCode}
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      label="Country"
+                      name="country"
+                      value={address.country}
+                      onchange={handleInputChange}
+                      required="true"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      type="number"
+                      label="Latitude"
+                      name="latitude"
+                      value={address.latitude}
+                      onchange={handleInputChange}
+                      step="any"
+                  ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-2 slds-p-horizontal_small">
+                  <lightning-input
+                      type="number"
+                      label="Longitude"
+                      name="longitude"
+                      value={address.longitude}
+                      onchange={handleInputChange}
+                      step="any"
+                  ></lightning-input>
+              </div>
+          </div>
+          <div class="slds-m-top_medium slds-text-align_right">
+              <lightning-button
+                  variant="brand"
+                  label="Save"
+                  onclick={handleSave}
+              ></lightning-button>
+              <lightning-button
+                  variant="neutral"
+                  label="Cancel"
+                  class="slds-m-left_small"
+                  onclick={handleCancel}
+              ></lightning-button>
+          </div>
+      </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Order Tracking">
+        <div class="slds-p-around_medium">
+            <lightning-input label="Enter Order Number" value={orderNumber} onchange={handleInputChange}></lightning-input>
+            <lightning-button label="Track Order" onclick={handleTrackOrder} variant="brand"></lightning-button>
+        </div>
+
+        <template if:true={orderDetails}>
+            <div class="slds-m-around_medium">
+                <p><strong>Order Status:</strong> {orderDetails.orderStatus}</p>
+            </div>
+        </template>
+
+        <template if:true={orderDetails}>
+            <template if:true={trackingAvailable}>
+                <div class="slds-m-top_medium slds-p-around_medium">
+                    <p><strong>Tracking Details:</strong></p>
+                    <template for:each={orderDetails.trackingList} for:item="track">
+                        <div key={track.Id} class="slds-m-bottom_small">
+                            <p>Tracking Name: {track.Name}</p>
+                            <p>Tracking Number: {track.Tracking_Number__c}</p>
+                            <p>Carrier: {track.Carrier_Name__c}</p>
+                            <p>Warehouse Address: {track.Warehouse_Address__c}</p>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={trackingAvailable}>
+                <p class="slds-m-around_medium"><strong>Tracking Details:</strong> {orderDetails.trackingMessage}</p>
+            </template>
+        </template>
+
+        <template if:true={errorMessage}>
+            <p class="slds-text-color_error">{errorMessage}</p>
+        </template>
+    </lightning-card>
+</template>

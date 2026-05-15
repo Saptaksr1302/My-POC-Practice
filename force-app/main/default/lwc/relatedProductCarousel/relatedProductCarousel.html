@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Related Products" icon-name="utility:relate">
+        <template if:true={relatedProducts}>
+            <div class="carousel-container">
+                <div class="carousel-track" style={trackStyle}>
+                    <template for:each={relatedProducts} for:item="product">
+                        <div key={product.id} class="carousel-item">
+                            <lightning-card>
+                                <div class="card-content">
+                                    <h3 class="carousel-item-heading">{product.name}</h3>
+                                    <p class="carousel-item-description">{product.description}</p>
+                                    <lightning-button
+                                        label="View Product"
+                                        variant="brand"
+                                        onclick={handleViewProduct}
+                                        data-id={product.id}
+                                        data-name={product.name}>
+                                    </lightning-button>
+                                </div>
+                            </lightning-card>
+                        </div>
+                    </template>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-button button-prev" onclick={handlePrev}>
+                        <svg fill="#000000" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60.731 60.73" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <polygon points="0,30.365 29.737,60.105 29.737,42.733 60.731,42.729 60.731,18.001 29.737,17.999 29.737,0.625 "></polygon> </g> </g> </g></svg>
+                    </button>
+                    <button class="carousel-button button-next" onclick={handleNext}>
+                        <svg height="200px" width="200px" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 155.139 155.139" xml:space="preserve" fill="#000000"><g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g> <g> <g> <polygon style="fill:#010002;" points="155.139,77.566 79.18,1.596 79.18,45.978 0,45.978 0,109.155 79.18,109.155 79.18,153.542 "></polygon> </g> </g> </g></svg>
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={relatedProducts.length}>
+            <p class="no-products-message">No Related Products are available at this moment....</p>
+        </template>
+
+        <template if:true={error}>
+            <p class="error-message">Error loading related products</p>
+        </template>
+    </lightning-card>
+</template>
