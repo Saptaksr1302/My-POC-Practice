@@ -1,18 +1,19 @@
-# Salesforce DX Project: Next Steps
+# Salesforce POC Repository (Apex + LWC)
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+This repository contains the **Apex classes** and **Lightning Web Components (LWC)** that were created as part of a **Proof of Concept (POC)** and practice exercise.
 
-## How Do You Plan to Deploy Your Changes?
+The goal of this repository is to experiment with Salesforce development concepts, validate ideas, and build reusable components for future implementation in real-world projects.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+---
 
-## Configure Your Salesforce DX Project
+## Overview
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+This POC focuses on:
 
-## Read All About It
+- Developing backend logic using **Apex**
+- Creating interactive UI using **Lightning Web Components (LWC)**
+- Integrating Apex with LWC
+- Exploring best practices in Salesforce development
+- Testing, debugging, and structuring code for scalability
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+The work here is not tied to a specific business domain but serves as a **learning and experimentation playground** for Salesforce features.
